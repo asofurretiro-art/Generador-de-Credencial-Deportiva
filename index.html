@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Credencial Deportiva</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Generador de Credencial Deportiva</h1>
+
+        <div class="input-group">
+            <label for="nombre">Nombre Completo:</label>
+            <input type="text" id="nombre" placeholder="Ingrese el nombre completo">
+        </div>
+
+        <div class="input-group">
+            <label for="rut">RUT:</label>
+            <input type="text" id="rut" placeholder="Ingrese su RUT (ej: 12.345.678-K)">
+        </div>
+
+        <div class="input-group">
+            <label for="nombreClub">Nombre Club Deportivo:</label>
+            <input type="text" id="nombreClub" placeholder="Ingrese el nombre del club">
+        </div>
+
+        <div class="image-upload-section">
+            <div class="image-upload-item">
+                <label for="imagen1">1. Foto del Miembro (Principal):</label>
+                <input type="file" id="imagen1" accept="image/jpeg, image/png">
+                <img id="preview1" src="" alt="Previsualización Miembro" class="image-preview">
+            </div>
+            <div class="image-upload-item">
+                <label for="imagen2">2. Logo ASOFUR:</label>
+                <input type="file" id="imagen2" accept="image/jpeg, image/png">
+                <img id="preview2" src="" alt="Previsualización ASOFUR" class="image-preview">
+            </div>
+            <div class="image-upload-item">
+                <label for="imagen3">3. Logotipo Club Deportivo:</label>
+                <input type="file" id="imagen3" accept="image/jpeg, image/png">
+                <img id="preview3" src="" alt="Previsualización Club" class="image-preview">
+            </div>
+        </div>
+
+        <button id="mostrarDatos">Generar Credencial</button>
+        <button id="descargarCredencial" style="margin-top: 15px; display: none;">Descargar Credencial (PDF)</button>
+
+
+        <div id="resultado" class="resultado">
+            <h2>Vista Previa de Datos y Credencial</h2>
+            <p><strong>Nombre:</strong> <span id="displayNombre"></span></p>
+            <p><strong>RUT:</strong> <span id="displayRut"></span></p>
+            <p><strong>Club:</strong> <span id="displayNombreClub"></span></p>
+            <div class="image-display-section">
+                <div class="image-display-item">
+                    <h3>Foto Miembro:</h3>
+                    <img id="displayImagen1" src="" alt="Foto Miembro" class="image-display">
+                </div>
+                <div class="image-display-item">
+                    <h3>Logo ASOFUR:</h3>
+                    <img id="displayImagen2" src="" alt="Logo ASOFUR" class="image-display">
+                </div>
+                <div class="image-display-item">
+                    <h3>Logotipo Club:</h3>
+                    <img id="displayImagen3" src="" alt="Logotipo Club" class="image-display">
+                </div>
+            </div>
+        </div>
+
+        <div id="credencial" class="credencial-card">
+            <h2 class="credencial-main-title">CREDENCIAL</h2>
+
+            <div class="credencial-logos-row">
+                <img id="credencialLogoAsofura" src="" alt="Logo ASOFUR" class="logo-asofur">
+                <img id="credencialLogoClub" src="" alt="Logotipo Club" class="logo-club">
+            </div>
+
+            <div class="credencial-member-section">
+                <img id="credencialFotoMiembro" src="" alt="Foto Miembro" class="foto-miembro">
+                <div class="credencial-info">
+                    <p class="info-label">NOMBRE</p>
+                    <p class="info-value" id="credencialNombre"></p>
+
+                    <p class="info-label">RUT</p>
+                    <p class="info-value" id="credencialRut"></p>
+
+                    <p class="info-label">CLUB DEPORTIVO</p>
+                    <p class="info-value" id="credencialNombreClub"></p>
+                </div>
+            </div>
+            
+            <p class="credencial-issue-date">Emitida: <span id="credencialFecha"></span></p>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
